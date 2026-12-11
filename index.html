@@ -54,6 +54,21 @@
   .destination .num.dest-num { font-size: 0.95rem; }
   .destination .station { background: #e8f3ee; border-color: #14532d; }
   .destination .station .name { color: #14532d; }
+  /* Midterm milestone */
+  .milestone {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: #fff8e6; border: 2px dashed #b45309; border-radius: 12px;
+    padding: 14px 16px; font: inherit; color: inherit;
+  }
+  .milestone:hover, .milestone:focus-visible { border-color: #7c4a03; outline: 2px solid #7c4a03; outline-offset: 2px; }
+  .milestone[aria-expanded="true"] { border-style: solid; border-color: #7c4a03; box-shadow: 0 0 0 2px #7c4a03 inset; }
+  .milestone .num {
+    position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%;
+    background: #b45309; color: #ffffff; font-weight: 700; font-size: 1.05rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .milestone .name { font-weight: 700; font-size: 1.05rem; color: #7c4a03; display: block; }
+  .milestone .meta { font-size: 0.9rem; color: #4a5d5a; display: block; margin-top: 2px; }
   /* Detail panel */
   #detail {
     margin-top: 24px; background: #ffffff; border: 2px solid #0d3b3f; border-radius: 12px;
@@ -74,6 +89,7 @@
     .journey li { padding-left: 64px; }
     .journey::before { left: 23px; }
     .station .num { width: 48px; height: 48px; font-size: 1.1rem; }
+    .milestone .num { width: 48px; height: 48px; font-size: 0.95rem; }
     #detail { padding: 16px; }
   }
 </style>
@@ -115,27 +131,22 @@
   var BASE_TT = "https://ntthanh-bmu.github.io/hoat-dong-tuong-tac-kn-bai-";
   var BASE_PT = "https://ntthanh-bmu.github.io/hoat-dong-post-test-kn-bai-";
   var ACTIVITIES = ["Pre-test 10 câu", "Post-test 5 câu Vận dụng", "HĐ1–HĐ3 tương tác", "HĐ4–HĐ6 post-test"];
+  var CLOS = {
+    "CĐRHP1": "Trình bày được hệ thống quản lý và kiểm tra chất lượng thuốc tại Việt Nam, các khái niệm, yêu cầu, chức năng, nhiệm vụ của công tác đảm bảo chất lượng, các quy định, giai đoạn chính trong công tác kiểm nghiệm thuốc, các nội dung chính của công tác tiêu chuẩn hóa thuốc và bộ nguyên tắc GLP.",
+    "CĐRHP2": "Phân tích được tính phù hợp của các yêu cầu kiểm nghiệm về mức chất lượng, phương pháp thử trong DĐVN VI áp dụng để xây dựng và thực hiện các tiêu chuẩn chất lượng dùng kiểm nghiệm các dạng bào chế thông dụng.",
+    "CĐRHP3": "Thực hiện kiểm nghiệm được các chỉ tiêu chất lượng của một số dạng thuốc thành phẩm theo tiêu chuẩn DĐVN VI hoặc TCCS.",
+    "CĐRHP4": "Nhận thức được tầm quan trọng của tính thận trọng, thái độ trung thực và khách quan trong hoạt động kiểm nghiệm thuốc."
+  };
   var STATIONS = [
-    { n: 1, name: "Hệ thống quản lý và kiểm tra chất lượng thuốc", periods: "3,5 tiết lý thuyết", clos: "CĐRHP1", highlight: "Thuốc là gì, thuốc đạt chất lượng và hệ thống kiểm tra chất lượng thuốc.", clips: [] },
-    { n: 2, name: "Công tác đảm bảo chất lượng thuốc", periods: "2 tiết lý thuyết", clos: "CĐRHP1", highlight: "Chức năng, nhiệm vụ của bộ phận đảm bảo chất lượng trong cơ sở sản xuất thuốc.", clips: [] },
-    { n: 3, name: "Công tác kiểm nghiệm thuốc", periods: "3 tiết lý thuyết + 5 tiết thực hành", clos: "CĐRHP1, 2", highlight: "Các giai đoạn kiểm nghiệm thuốc và hồ sơ kiểm nghiệm.", clips: [] },
-    { n: 4, name: "Công tác tiêu chuẩn hóa thuốc", periods: "2 tiết lý thuyết", clos: "CĐRHP1, 2", highlight: "Tiêu chuẩn chất lượng, các cấp tiêu chuẩn và phương pháp xây dựng tiêu chuẩn cơ sở.", clips: [] },
-    { n: 5, name: "Thực hành tốt phòng kiểm nghiệm thuốc (GLP)", periods: "2 tiết lý thuyết", clos: "CĐRHP1", highlight: "Các nguyên tắc cơ bản của GLP trong phòng kiểm nghiệm.", clips: [] },
-    { n: 6, name: "Dược điển Việt Nam và Dược điển tham chiếu", periods: "2 tiết lý thuyết", clos: "CĐRHP1, 2", highlight: "Cấu trúc Dược điển Việt Nam VI và các Dược điển Anh, Mỹ, Nhật, Trung Quốc.", clips: [] },
-    { n: 7, name: "Phép thử thuốc dạng lỏng", periods: "6 tiết lý thuyết + 15 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Độ trong, màu sắc, giới hạn tiểu phân, giới hạn thể tích và lấy mẫu thuốc lỏng.", clips: [
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-1/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-2/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-3/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-4/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-4-lay-mau/"
-    ] },
-    { n: 8, name: "Phép thử thuốc dạng rắn", periods: "6 tiết lý thuyết + 20 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Độ đồng đều hàm lượng, khối lượng, đơn vị liều và cân bột pha tiêm.", clips: [
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-5/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-6/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-7/",
-      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-6-can-bot/"
-    ] },
-    { n: 9, name: "Thuốc dạng mềm, bán rắn và dược liệu", periods: "3 tiết lý thuyết + 5 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Thuốc đặt, thuốc mềm dùng trên da và niêm mạc, kiểm nghiệm thuốc có nguồn gốc dược liệu.", clips: [] }
+    { n: 1, name: "Hệ thống quản lý và kiểm tra chất lượng thuốc", periods: "3,5 tiết lý thuyết", clos: "CĐRHP1", highlight: "Thuốc là gì, thuốc đạt chất lượng và hệ thống kiểm tra chất lượng thuốc.", contents: ["Thuốc và chất lượng: định nghĩa thuốc, chất lượng thuốc, thuốc đạt chất lượng, thuốc kém chất lượng, thuốc giả, dược liệu giả", "Đảm bảo chất lượng thuốc", "Hệ thống quản lý chất lượng thuốc: Chính phủ, Bộ Y tế, Cục Quản lý Dược, Sở Y tế", "Hệ thống kiểm tra chất lượng thuốc: cơ sở kiểm nghiệm của Nhà nước và phòng kiểm nghiệm của cơ sở"], clips: [] },
+    { n: 2, name: "Công tác đảm bảo chất lượng thuốc", periods: "2 tiết lý thuyết", clos: "CĐRHP1", highlight: "Chức năng, nhiệm vụ của bộ phận đảm bảo chất lượng trong cơ sở sản xuất thuốc.", contents: ["Chất lượng: định nghĩa, các yếu tố ảnh hưởng đến chất lượng", "Hệ thống chất lượng: yêu cầu về quản lý và yêu cầu về kỹ thuật", "Đảm bảo chất lượng: khái niệm và vị trí của hệ thống chất lượng", "Công tác đảm bảo chất lượng trong cơ sở sản xuất thuốc: chức năng, nhiệm vụ của bộ phận ĐBCL và trách nhiệm nhân sự"], clips: [] },
+    { n: 3, name: "Công tác kiểm nghiệm thuốc", periods: "3 tiết lý thuyết + 5 tiết thực hành", clos: "CĐRHP1, 2", highlight: "Các giai đoạn kiểm nghiệm thuốc và hồ sơ kiểm nghiệm.", contents: ["Đại cương: định nghĩa, một số thuật ngữ và quy định trong công tác kiểm nghiệm thuốc", "Tầm quan trọng của công tác kiểm nghiệm thuốc", "Các giai đoạn chính trong công tác kiểm nghiệm: lấy mẫu, vận chuyển và bàn giao mẫu, nhận mẫu, thực hiện kiểm nghiệm, đánh giá kết quả, báo cáo kết quả, lưu mẫu", "Hồ sơ kiểm nghiệm: nội dung, chỉnh sửa khi sai sót, lưu hồ sơ, quy trình thao tác chuẩn (SOP)"], clips: [] },
+    { n: 4, name: "Công tác tiêu chuẩn hóa thuốc", periods: "2 tiết lý thuyết", clos: "CĐRHP1, 2", highlight: "Tiêu chuẩn chất lượng, các cấp tiêu chuẩn và phương pháp xây dựng tiêu chuẩn cơ sở.", contents: ["Khái niệm tiêu chuẩn chất lượng và tầm quan trọng của công tác tiêu chuẩn hóa thuốc", "Các cấp tiêu chuẩn về thuốc", "Nội dung chính của một tiêu chuẩn cơ sở (TCCS)", "Phương pháp xây dựng TCCS: nội dung kỹ thuật, phương pháp thử, đóng gói, bảo quản, hạn dùng", "Áp dụng, kiểm tra áp dụng, lưu trữ và sửa đổi tiêu chuẩn"], clips: [] },
+    { n: 5, name: "Thực hành tốt phòng kiểm nghiệm thuốc (GLP)", periods: "2 tiết lý thuyết", clos: "CĐRHP1", highlight: "Các nguyên tắc cơ bản của GLP trong phòng kiểm nghiệm.", contents: ["Định nghĩa, mục đích và phạm vi áp dụng của GLP", "Những nguyên tắc cơ bản của GLP: tổ chức, nhân sự, cơ sở vật chất và trang thiết bị", "Nguyên liệu, hóa chất, thiết bị và dụng cụ trong phòng kiểm nghiệm", "Kiểm soát quy trình và an toàn phòng thí nghiệm"], clips: [] },
+    { n: 6, name: "Dược điển Việt Nam và Dược điển tham chiếu", periods: "2 tiết lý thuyết", clos: "CĐRHP1, 2", highlight: "Cấu trúc Dược điển Việt Nam VI và các Dược điển Anh, Mỹ, Nhật, Trung Quốc.", contents: ["Giới thiệu chung về Dược điển: lịch sử, phân loại, chức năng, cấu trúc chuyên luận", "Dược điển Việt Nam: văn bản ban hành, mục tiêu, tầm quan trọng, nội dung DĐVN VI", "Các Dược điển đang sử dụng tại Việt Nam: Quốc tế, Châu Âu, Anh, Hoa Kỳ, Nhật, Trung Quốc"], clips: [] },
+    { n: 7, name: "Phép thử thuốc dạng lỏng", periods: "6 tiết lý thuyết + 15 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Độ trong, màu sắc, giới hạn tiểu phân, giới hạn thể tích và lấy mẫu thuốc lỏng.", contents: ["Xác định độ trong của dung dịch (PL 9.2)", "Xác định màu sắc của dung dịch", "Xác định giới hạn tiểu phân (PL 11.8)", "Giới hạn cho phép về thể tích của các dạng thuốc lỏng (PL 11.1)", "Kiểm nghiệm thuốc tiêm, thuốc tiêm truyền, thuốc cấy (PL 1.19)", "Thuốc dùng tại mắt: thuốc nhỏ mắt, thuốc rửa mắt, thuốc tra mắt"], clips: ["https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-1/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-2/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-3/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-4/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-4-lay-mau/"] },
+    { n: 8, name: "Phép thử thuốc dạng rắn", periods: "6 tiết lý thuyết + 20 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Độ đồng đều hàm lượng, khối lượng, đơn vị liều và cân bột pha tiêm.", contents: ["Phép thử độ đồng đều hàm lượng (PL 11.2)", "Phép thử độ đồng đều khối lượng (PL 11.3)", "Phép thử độ đồng đều đơn vị liều (PL 11.9)", "Thuốc bột: định nghĩa, sản xuất, yêu cầu chất lượng chung", "Thuốc cốm: định nghĩa, sản xuất, yêu cầu chất lượng chung", "Thuốc nang: nang cứng, nang mềm, nang giải phóng biến đổi, nang tan trong ruột", "Kiểm nghiệm thuốc viên nén: định nghĩa, sản xuất, yêu cầu chất lượng chung"], clips: ["https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-5/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-6/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-7/", "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-6-can-bot/"] },
+    { n: 9, name: "Thuốc dạng mềm, bán rắn và dược liệu", periods: "3 tiết lý thuyết + 5 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Thuốc đặt, thuốc mềm dùng trên da và niêm mạc, kiểm nghiệm thuốc có nguồn gốc dược liệu.", contents: ["Thuốc đặt: định nghĩa, phân loại, sản xuất, yêu cầu chất lượng chung", "Thuốc mềm dùng trên da và niêm mạc: định nghĩa, sản xuất, yêu cầu chất lượng chung", "Kiểm nghiệm thuốc có nguồn gốc dược liệu: cao thuốc, chế phẩm lỏng, cồn thuốc, thuốc hoàn"], clips: [] },
   ];
 
   var journey = document.getElementById("journey");
@@ -149,7 +160,15 @@
     var html = "";
     html += "<h2>Bài " + st.n + " — " + esc(st.name) + "</h2>";
     html += "<p class=\"periods\">" + esc(st.periods) + "</p>";
-    html += "<p class=\"clos\">Chuẩn đầu ra: " + esc(st.clos) + "</p>";
+    html += "<h3>Nội dung chính</h3><ul>";
+    st.contents.forEach(function (c) { html += "<li>" + esc(c) + "</li>"; });
+    html += "</ul>";
+    html += "<h3>Chuẩn đầu ra</h3><ul>";
+    st.clos.replace(/CĐRHP/g, "").split(", ").forEach(function (n) {
+      var code = "CĐRHP" + n;
+      html += "<li><strong>" + esc(code) + ":</strong> " + esc(CLOS[code]) + "</li>";
+    });
+    html += "</ul>";
     html += "<p class=\"highlight\">" + esc(st.highlight) + "</p>";
     html += "<h3>Hoạt động trong bài</h3><ul>";
     ACTIVITIES.forEach(function (a) { html += "<li>" + esc(a) + "</li>"; });
@@ -162,6 +181,59 @@
     });
     html += "</ul>";
     detail.innerHTML = html;
+  }
+
+  var MILESTONE = {
+    name: "Kiểm tra giữa học phần",
+    meta: "30 câu trắc nghiệm, 20 phút, sau khoảng 75% số tiết lý thuyết",
+    details: [
+      "30 câu trắc nghiệm khách quan",
+      "Thời gian làm bài: 20 phút",
+      "Sau khi học xong khoảng 75% số tiết lý thuyết của học phần",
+      "Trọng số: 15% điểm học phần",
+      "Điểm tính theo thang điểm 10"
+    ]
+  };
+
+  function renderMilestone() {
+    var html = "";
+    html += "<h2>" + esc(MILESTONE.name) + "</h2>";
+    html += "<p class=\"periods\">" + esc(MILESTONE.meta) + "</p>";
+    html += "<h3>Nội dung kiểm tra</h3><ul>";
+    MILESTONE.details.forEach(function (d) { html += "<li>" + esc(d) + "</li>"; });
+    html += "</ul>";
+    detail.innerHTML = html;
+  }
+
+  function buildMilestone() {
+    var li = document.createElement("li");
+    li.className = "milestone-item";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "milestone";
+    btn.id = "milestone-midterm";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "detail");
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = "KT";
+    var name = document.createElement("span");
+    name.className = "name";
+    name.textContent = MILESTONE.name;
+    var meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = MILESTONE.meta;
+    btn.appendChild(num);
+    btn.appendChild(name);
+    btn.appendChild(meta);
+    btn.addEventListener("click", function () {
+      var buttons = journey.querySelectorAll(".station");
+      for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-expanded", "true");
+      renderMilestone();
+    });
+    li.appendChild(btn);
+    return li;
   }
 
   STATIONS.forEach(function (st) {
@@ -187,11 +259,14 @@
     btn.addEventListener("click", function () {
       var buttons = journey.querySelectorAll(".station");
       for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-expanded", "false");
+      var ms = document.getElementById("milestone-midterm");
+      if (ms) ms.setAttribute("aria-expanded", "false");
       btn.setAttribute("aria-expanded", "true");
       renderDetail(st);
     });
     li.appendChild(btn);
     journey.appendChild(li);
+    if (st.n === 7) { journey.appendChild(buildMilestone()); }
   });
 
   // Destination node
