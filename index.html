@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hành trình của một viên thuốc — Kiểm nghiệm thuốc</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1c2b2b;
+    background: #f4f7f6;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; width: 100%; }
+  header { background: #0d3b3f; color: #ffffff; padding: 32px 16px 28px; }
+  header .inner { max-width: 760px; margin: 0 auto; }
+  header .course { font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe3d8; margin: 0 0 8px; }
+  header h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 10px; }
+  header p { margin: 0; color: #dcebe7; max-width: 60ch; }
+  .summary {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px;
+  }
+  .summary .chip {
+    background: #ffffff; border: 1px solid #cfe0dc; border-left: 4px solid #0d3b3f;
+    border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; flex: 1 1 220px;
+  }
+  .summary .chip.refs { flex: 1 1 100%; }
+  .hint { color: #0d3b3f; font-weight: 600; margin: 14px 0 4px; }
+  /* Journey */
+  .journey { list-style: none; margin: 8px 0 0; padding: 0; position: relative; }
+  .journey::before {
+    content: ""; position: absolute; left: 27px; top: 12px; bottom: 12px; width: 4px;
+    background: #b9d4cd; border-radius: 2px;
+  }
+  .journey li { position: relative; padding: 0 0 14px 72px; min-height: 64px; }
+  .station {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: #ffffff; border: 1px solid #cfe0dc; border-radius: 12px;
+    padding: 14px 16px; font: inherit; color: inherit;
+  }
+  .station:hover, .station:focus-visible { border-color: #0d3b3f; outline: 2px solid #0d3b3f; outline-offset: 2px; }
+  .station[aria-expanded="true"] { border-color: #0d3b3f; box-shadow: 0 0 0 2px #0d3b3f inset; }
+  .station .num {
+    position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%;
+    background: #0d3b3f; color: #ffffff; font-weight: 700; font-size: 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .station .name { font-weight: 700; font-size: 1.05rem; color: #0d3b3f; display: block; }
+  .station .meta { font-size: 0.9rem; color: #4a5d5a; display: block; margin-top: 2px; }
+  .destination .num { background: #14532d; }
+  .destination .num.dest-num { font-size: 0.95rem; }
+  .destination .station { background: #e8f3ee; border-color: #14532d; }
+  .destination .station .name { color: #14532d; }
+  /* Detail panel */
+  #detail {
+    margin-top: 24px; background: #ffffff; border: 2px solid #0d3b3f; border-radius: 12px;
+    padding: 20px; width: 100%;
+  }
+  #detail h2 { margin: 0 0 4px; color: #0d3b3f; font-size: 1.3rem; line-height: 1.3; }
+  #detail .periods { font-weight: 600; margin: 0 0 10px; }
+  #detail .clos { margin: 0 0 10px; }
+  #detail .highlight { margin: 0 0 12px; }
+  #detail h3 { margin: 14px 0 6px; font-size: 1rem; color: #0d3b3f; }
+  #detail ul { margin: 0 0 8px; padding-left: 20px; }
+  #detail li { margin-bottom: 4px; }
+  #detail a { color: #0d3b3f; overflow-wrap: anywhere; word-break: break-word; }
+  #detail .placeholder { color: #4a5d5a; margin: 0; }
+  footer { margin-top: 28px; font-size: 0.9rem; color: #4a5d5a; }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.55rem; }
+    .journey li { padding-left: 64px; }
+    .journey::before { left: 23px; }
+    .station .num { width: 48px; height: 48px; font-size: 1.1rem; }
+    #detail { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <p class="course">Kiểm nghiệm thuốc</p>
+    <h1>Hành trình của một viên thuốc</h1>
+    <p>Đi theo hành trình của một viên thuốc từ hệ thống quản lý chất lượng đến từng phép thử và yêu cầu chất lượng của mỗi dạng bào chế.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary" aria-label="Tóm tắt học phần">
+    <div class="chip">3 tín chỉ (2 lý thuyết + 1 thực hành)</div>
+    <div class="chip">30 tiết lý thuyết, 45 tiết thực hành, 82,5 giờ tự học</div>
+    <div class="chip">Đánh giá: Chuyên cần 5, Kiểm tra giữa học phần 15, Kiểm tra quá trình thực hành 30, Thi kết thúc học phần 50</div>
+    <div class="chip">Thi cuối: 95 câu trắc nghiệm, 80 phút</div>
+    <div class="chip refs">Tài liệu: Dược điển Việt Nam VI (2026)</div>
+  </section>
+
+  <p class="hint">Hãy bấm vào từng chặng để xem mục tiêu, hoạt động và bài tập của chặng đó.</p>
+
+  <ol class="journey" id="journey"></ol>
+
+  <section id="detail" aria-live="polite" aria-label="Chi tiết chặng">
+    <p class="placeholder">Chọn một chặng trên hành trình để xem mục tiêu, hoạt động và bài tập của chặng đó.</p>
+  </section>
+
+  <footer>
+    <p>Hoàn thành cả 9 chặng để sẵn sàng cho kỳ thi kết thúc học phần.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var BASE_TT = "https://ntthanh-bmu.github.io/hoat-dong-tuong-tac-kn-bai-";
+  var BASE_PT = "https://ntthanh-bmu.github.io/hoat-dong-post-test-kn-bai-";
+  var ACTIVITIES = ["Pre-test 10 câu", "Post-test 5 câu Vận dụng", "HĐ1–HĐ3 tương tác", "HĐ4–HĐ6 post-test"];
+  var STATIONS = [
+    { n: 1, name: "Hệ thống quản lý và kiểm tra chất lượng thuốc", periods: "3,5 tiết lý thuyết", clos: "CĐRHP1", highlight: "Thuốc là gì, thuốc đạt chất lượng và hệ thống kiểm tra chất lượng thuốc.", clips: [] },
+    { n: 2, name: "Công tác đảm bảo chất lượng thuốc", periods: "2 tiết lý thuyết", clos: "CĐRHP1", highlight: "Chức năng, nhiệm vụ của bộ phận đảm bảo chất lượng trong cơ sở sản xuất thuốc.", clips: [] },
+    { n: 3, name: "Công tác kiểm nghiệm thuốc", periods: "3 tiết lý thuyết + 5 tiết thực hành", clos: "CĐRHP1, 2", highlight: "Các giai đoạn kiểm nghiệm thuốc và hồ sơ kiểm nghiệm.", clips: [] },
+    { n: 4, name: "Công tác tiêu chuẩn hóa thuốc", periods: "2 tiết lý thuyết", clos: "CĐRHP1, 2", highlight: "Tiêu chuẩn chất lượng, các cấp tiêu chuẩn và phương pháp xây dựng tiêu chuẩn cơ sở.", clips: [] },
+    { n: 5, name: "Thực hành tốt phòng kiểm nghiệm thuốc (GLP)", periods: "2 tiết lý thuyết", clos: "CĐRHP1", highlight: "Các nguyên tắc cơ bản của GLP trong phòng kiểm nghiệm.", clips: [] },
+    { n: 6, name: "Dược điển Việt Nam và Dược điển tham chiếu", periods: "2 tiết lý thuyết", clos: "CĐRHP1, 2", highlight: "Cấu trúc Dược điển Việt Nam VI và các Dược điển Anh, Mỹ, Nhật, Trung Quốc.", clips: [] },
+    { n: 7, name: "Phép thử thuốc dạng lỏng", periods: "6 tiết lý thuyết + 15 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Độ trong, màu sắc, giới hạn tiểu phân, giới hạn thể tích và lấy mẫu thuốc lỏng.", clips: [
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-1/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-2/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-3/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-4/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-4-lay-mau/"
+    ] },
+    { n: 8, name: "Phép thử thuốc dạng rắn", periods: "6 tiết lý thuyết + 20 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Độ đồng đều hàm lượng, khối lượng, đơn vị liều và cân bột pha tiêm.", clips: [
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-5/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-6/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-7/",
+      "https://ntthanh-bmu.github.io/hoat-dong-clip-kn-2-6-can-bot/"
+    ] },
+    { n: 9, name: "Thuốc dạng mềm, bán rắn và dược liệu", periods: "3 tiết lý thuyết + 5 tiết thực hành", clos: "CĐRHP2, 4", highlight: "Thuốc đặt, thuốc mềm dùng trên da và niêm mạc, kiểm nghiệm thuốc có nguồn gốc dược liệu.", clips: [] }
+  ];
+
+  var journey = document.getElementById("journey");
+  var detail = document.getElementById("detail");
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderDetail(st) {
+    var html = "";
+    html += "<h2>Bài " + st.n + " — " + esc(st.name) + "</h2>";
+    html += "<p class=\"periods\">" + esc(st.periods) + "</p>";
+    html += "<p class=\"clos\">Chuẩn đầu ra: " + esc(st.clos) + "</p>";
+    html += "<p class=\"highlight\">" + esc(st.highlight) + "</p>";
+    html += "<h3>Hoạt động trong bài</h3><ul>";
+    ACTIVITIES.forEach(function (a) { html += "<li>" + esc(a) + "</li>"; });
+    html += "</ul>";
+    html += "<h3>Liên kết</h3><ul>";
+    html += "<li>Hoạt động tương tác: <a href=\"" + BASE_TT + st.n + "/\">" + BASE_TT + st.n + "/</a></li>";
+    html += "<li>Hoạt động post-test: <a href=\"" + BASE_PT + st.n + "/\">" + BASE_PT + st.n + "/</a></li>";
+    st.clips.forEach(function (c, i) {
+      html += "<li>Bài tập về nhà (clip " + (i + 1) + "): <a href=\"" + c + "\">" + c + "</a></li>";
+    });
+    html += "</ul>";
+    detail.innerHTML = html;
+  }
+
+  STATIONS.forEach(function (st) {
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "station";
+    btn.id = "station-" + st.n;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "detail");
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = st.n;
+    var name = document.createElement("span");
+    name.className = "name";
+    name.textContent = "Bài " + st.n + " — " + st.name;
+    var meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = st.periods + " · " + st.clos;
+    btn.appendChild(num);
+    btn.appendChild(name);
+    btn.appendChild(meta);
+    btn.addEventListener("click", function () {
+      var buttons = journey.querySelectorAll(".station");
+      for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-expanded", "true");
+      renderDetail(st);
+    });
+    li.appendChild(btn);
+    journey.appendChild(li);
+  });
+
+  // Destination node
+  var destLi = document.createElement("li");
+  destLi.className = "destination";
+  var dest = document.createElement("div");
+  dest.className = "station";
+  dest.id = "destination";
+  var dNum = document.createElement("span");
+  dNum.className = "num dest-num";
+  dNum.textContent = "Đích";
+  var dName = document.createElement("span");
+  dName.className = "name";
+  dName.textContent = "Thi kết thúc học phần";
+  var dMeta = document.createElement("span");
+  dMeta.className = "meta";
+  dMeta.textContent = "95 câu trắc nghiệm, 80 phút, 50% điểm học phần";
+  dest.appendChild(dNum);
+  dest.appendChild(dName);
+  dest.appendChild(dMeta);
+  destLi.appendChild(dest);
+  journey.appendChild(destLi);
+})();
+</script>
+</body>
+</html>
